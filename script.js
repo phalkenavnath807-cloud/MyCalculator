@@ -1,281 +1,410 @@
 
-* {
-  box-sizing: border-box;
+const $ = id => document.getElementById(id);
+
+const expressionEl = $("expression");
+const resultEl = $("result");
+const scientificKeys = $("scientificKeys");
+
+let expression = "";
+let answer = 0;
+let angle = "DEG";
+let scientific = true;
+let history = [];
+
+function format(n) {
+  if (!Number.isFinite(n)) throw Error("Math error");
+  if (Math.abs(n) < 1e-12) n = 0;
+  return Number(n.toPrecision(12)).toString();
 }
 
-:root {
-  --bg: #0b1220;
-  --panel: #131e31;
-  --display: #080f1c;
-  --key: #22314a;
-  --hover: #30435f;
-  --text: #f7f9fc;
-  --muted: #a9b6ca;
-  --accent: #4f8cff;
-  --danger: #4a2938;
-  --line: rgba(255,255,255,.09);
-}
+function tokenize(input) {
+  const s = input
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-")
+    .replace(/\s+/g, "");
 
-body.light {
-  --bg: #eef2f8;
-  --panel: #ffffff;
-  --display: #f4f7fc;
-  --key: #e8edf5;
-  --hover: #d9e2ef;
-  --text: #172033;
-  --muted: #69768b;
-  --accent: #2867d8;
-  --danger: #ffe5e9;
-  --line: rgba(20,35,60,.1);
-}
+  const raw = [];
+  let i = 0;
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 26px 14px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  transition: .2s;
-}
+  while (i < s.length) {
+    let r = s.slice(i);
 
-.app {
-  width: min(100%, 520px);
-  margin: auto;
-}
+    let m = r.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
 
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
+    if (m) {
+      raw.push({ t: "n", v: Number(m[0]) });
+      i += m[0].length;
+      continue;
+    }
 
-h1 {
-  font-size: 28px;
-  margin: 0;
-}
+    m = r.match(/^(sin|cos|tan|log|ln|sqrt|pi|ans|e)/i);
 
-.topbar p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-}
+    if (m) {
+      raw.push({ t: "name", v: m[0].toLowerCase() });
+      i += m[0].length;
+      continue;
+    }
 
-button {
-  font: inherit;
-  color: var(--text);
-  border: 0;
-  cursor: pointer;
-}
+    if ("+-*/^!()%".includes(s[i])) {
+      raw.push({ t: "op", v: s[i++] });
+      continue;
+    }
 
-button:active {
-  transform: scale(.97);
-}
-
-.icon-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--panel);
-  font-size: 20px;
-}
-
-.calculator,
-.history-panel {
-  padding: 16px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-}
-
-.toolbar {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.toolbar button {
-  flex: 1;
-  padding: 11px 7px;
-  border-radius: 10px;
-  background: var(--key);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.toolbar button.selected {
-  background: var(--accent);
-  color: white;
-}
-
-.display {
-  min-height: 116px;
-  padding: 16px;
-  margin-bottom: 12px;
-  border-radius: 15px;
-  background: var(--display);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  text-align: right;
-  overflow: hidden;
-}
-
-.expression {
-  min-height: 23px;
-  color: var(--muted);
-  font-size: 16px;
-  overflow-wrap: anywhere;
-}
-
-.result {
-  margin-top: 8px;
-  font-size: clamp(32px, 8vw, 44px);
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-.keys {
-  display: grid;
-  gap: 9px;
-}
-
-.scientific {
-  grid-template-columns: repeat(5, 1fr);
-  margin-bottom: 10px;
-}
-
-.main-keys {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.keys button {
-  min-height: 55px;
-  border-radius: 13px;
-  background: var(--key);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.scientific button {
-  min-height: 43px;
-  font-size: 14px;
-}
-
-.keys button:hover {
-  background: var(--hover);
-}
-
-.keys .operator {
-  color: var(--accent);
-}
-
-.keys .danger {
-  background: var(--danger);
-  color: #e45b78;
-}
-
-.keys .equals {
-  background: var(--accent);
-  color: white;
-}
-
-.hint {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 13px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.history-panel {
-  margin-top: 14px;
-}
-
-.history-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.history-title h2 {
-  font-size: 18px;
-}
-
-.link-btn {
-  background: transparent;
-  color: var(--accent);
-  font-size: 13px;
-}
-
-.history-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 2px;
-  border-top: 1px solid var(--line);
-  cursor: pointer;
-}
-
-.history-row span {
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-.history-row strong {
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.information {
-  margin: 24px 3px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.information h2 {
-  font-size: 18px;
-  color: var(--text);
-  margin: 18px 0 6px;
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 10px;
-}
-
-@media(max-width:390px) {
-  body {
-    padding: 15px 9px;
+    throw Error("Invalid input");
   }
 
-  .calculator {
-    padding: 11px;
+  const out = [];
+
+  for (let j = 0; j < raw.length; j++) {
+    const a = raw[j - 1];
+    const b = raw[j];
+
+    const end = a &&
+      (a.t === "n" || a.t === "name" ||
+       a.v === ")" || a.v === "!");
+
+    const start = b &&
+      (b.t === "n" || b.t === "name" ||
+       b.v === "(");
+
+    if (end && start) {
+      out.push({ t: "op", v: "*" });
+    }
+
+    out.push(b);
   }
 
-  .keys {
-    gap: 7px;
+  return out;
+}
+
+function calculate(input) {
+  const tokens = tokenize(input);
+  let p = 0;
+
+  const peek = () => tokens[p];
+  const take = () => tokens[p++];
+
+  function primary() {
+    const x = take();
+
+    if (!x) throw Error("Incomplete expression");
+
+    if (x.t === "n") return x.v;
+
+    if (x.t === "op" && x.v === "-") {
+      return -primary();
+    }
+
+    if (x.t === "op" && x.v === "+") {
+      return primary();
+    }
+
+    if (x.v === "(") {
+      const v = add();
+
+      if (!peek() || take().v !== ")") {
+        throw Error("Missing )");
+      }
+
+      return v;
+    }
+
+    if (x.t === "name") {
+      if (x.v === "pi") return Math.PI;
+      if (x.v === "e") return Math.E;
+      if (x.v === "ans") return answer;
+
+      const a = primary();
+
+      switch (x.v) {
+        case "sqrt": return Math.sqrt(a);
+        case "log": return Math.log10(a);
+        case "ln": return Math.log(a);
+        case "sin":
+          return Math.sin(angle === "DEG" ? a * Math.PI / 180 : a);
+        case "cos":
+          return Math.cos(angle === "DEG" ? a * Math.PI / 180 : a);
+        case "tan":
+          return Math.tan(angle === "DEG" ? a * Math.PI / 180 : a);
+      }
+    }
+
+    throw Error("Invalid expression");
   }
 
-  .keys button {
-    min-height: 51px;
+  function postfix() {
+    let v = primary();
+
+    while (peek() && (peek().v === "!" || peek().v === "%")) {
+      const op = take().v;
+
+      if (op === "!") {
+        if (!Number.isInteger(v) || v < 0 || v > 170) {
+          throw Error("Factorial needs an integer from 0 to 170");
+        }
+
+        let z = 1;
+
+        for (let k = 2; k <= v; k++) {
+          z *= k;
+        }
+
+        v = z;
+      } else {
+        v /= 100;
+      }
+    }
+
+    return v;
   }
 
-  .scientific button {
-    min-height: 40px;
-    font-size: 13px;
+  function power() {
+    let v = postfix();
+
+    if (peek() && peek().v === "^") {
+      take();
+      v = Math.pow(v, unary());
+    }
+
+    return v;
+  }
+
+  function unary() {
+    return power();
+  }
+
+  function multiply() {
+    let v = unary();
+
+    while (peek() && ["*", "/"].includes(peek().v)) {
+      const op = take().v;
+      const b = unary();
+
+      v = op === "*" ? v * b : v / b;
+    }
+
+    return v;
+  }
+
+  function add() {
+    let v = multiply();
+
+    while (peek() && ["+", "-"].includes(peek().v)) {
+      const op = take().v;
+      const b = multiply();
+
+      v = op === "+" ? v + b : v - b;
+    }
+
+    return v;
+  }
+
+  const value = add();
+
+  if (p !== tokens.length) {
+    throw Error("Check expression");
+  }
+
+  if (!Number.isFinite(value)) {
+    throw Error("Math error");
+  }
+
+  return value;
+}
+
+function update() {
+  expressionEl.textContent = expression;
+
+  if (!expression) {
+    resultEl.textContent = "0";
+    return;
+  }
+
+  try {
+    resultEl.textContent = format(calculate(expression));
+  } catch (e) {
+    resultEl.textContent = "…";
   }
 }
+
+function insert(value) {
+  if (value === "Ans") {
+    expression += String(answer);
+  } else {
+    expression += value;
+  }
+
+  update();
+}
+
+function clear() {
+  expression = "";
+  update();
+}
+
+function solve() {
+  if (!expression) return;
+
+  const old = expression;
+
+  try {
+    const value = calculate(expression);
+    const result = format(value);
+
+    answer = value;
+
+    expressionEl.textContent = old + " =";
+    resultEl.textContent = result;
+
+    history.push({ e: old, r: result });
+
+    if (history.length > 30) {
+      history.shift();
+    }
+
+    renderHistory();
+
+    expression = result;
+
+  } catch (e) {
+    resultEl.textContent = e.message || "Error";
+  }
+}
+
+function renderHistory() {
+  const box = $("historyList");
+  box.innerHTML = "";
+
+  if (!history.length) {
+    box.innerHTML =
+      '<p class="muted">No calculations yet.</p>';
+    return;
+  }
+
+  history.slice().reverse().forEach(item => {
+    const row = document.createElement("div");
+    row.className = "history-row";
+
+    const a = document.createElement("span");
+    const b = document.createElement("strong");
+
+    a.textContent = item.e;
+    b.textContent = item.r;
+
+    row.append(a, b);
+
+    row.onclick = () => {
+      expression = item.e;
+      update();
+    };
+
+    box.append(row);
+  });
+}
+
+// Main calculator buttons
+document.querySelector(".main-keys").addEventListener("click", e => {
+  const b = e.target.closest("button");
+
+  if (!b) return;
+
+  const action = b.dataset.action;
+  const value = b.dataset.insert;
+
+  if (action === "clear") {
+    clear();
+  } else if (action === "delete") {
+    expression = expression.slice(0, -1);
+    update();
+  } else if (action === "percent") {
+    if (expression) {
+      expression = "(" + expression + ")/100";
+    }
+    update();
+  } else if (action === "sign") {
+    expression = expression ? "-(" + expression + ")" : "-";
+    update();
+  } else if (action === "equals") {
+    solve();
+  } else if (value) {
+    insert(value);
+  }
+});
+
+// Scientific buttons
+scientificKeys.addEventListener("click", e => {
+  const b = e.target.closest("button[data-insert]");
+
+  if (b) {
+    insert(b.dataset.insert);
+  }
+});
+
+// Basic / Scientific mode
+$("modeBtn").onclick = () => {
+  scientific = !scientific;
+
+  scientificKeys.classList.toggle("hidden", !scientific);
+
+  $("modeBtn").textContent =
+    scientific ? "Scientific" : "Basic";
+
+  $("modeBtn").classList.toggle("selected", scientific);
+};
+
+// DEG / RAD
+$("angleBtn").onclick = () => {
+  angle = angle === "DEG" ? "RAD" : "DEG";
+  $("angleBtn").textContent = angle;
+  update();
+};
+
+// Dark / Light theme
+$("themeBtn").onclick = () => {
+  document.body.classList.toggle("light");
+
+  $("themeBtn").textContent =
+    document.body.classList.contains("light") ? "🌙" : "☀️";
+};
+
+// History
+$("historyBtn").onclick = () => {
+  $("historyPanel").classList.toggle("hidden");
+};
+
+$("clearHistoryBtn").onclick = () => {
+  history = [];
+  renderHistory();
+};
+
+// Keyboard support
+document.addEventListener("keydown", e => {
+  if (/^[0-9.]$/.test(e.key)) {
+    insert(e.key);
+  } else if (e.key === "+") {
+    insert("+");
+  } else if (e.key === "-") {
+    insert("−");
+  } else if (e.key === "*") {
+    insert("×");
+  } else if (e.key === "/") {
+    e.preventDefault();
+    insert("÷");
+  } else if (e.key === "Enter" || e.key === "=") {
+    e.preventDefault();
+    solve();
+  } else if (e.key === "Backspace") {
+    expression = expression.slice(0, -1);
+    update();
+  } else if (e.key === "Escape") {
+    clear();
+  } else if (e.key === "(" || e.key === ")") {
+    insert(e.key);
+  }
+});
+
+$("year").textContent = new Date().getFullYear();
+
+renderHistory();
+update();
