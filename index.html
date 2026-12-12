@@ -5,11 +5,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="MyCalculator is a free online scientific calculator for arithmetic, percentages, powers, square roots, trigonometry and logarithms.">
-
-  <meta name="keywords" content="scientific calculator, online calculator, free calculator, percentage calculator">
-
   <title>MyCalculator - Free Online Scientific Calculator</title>
+
+  <meta name="description" content="Use MyCalculator, a free online scientific calculator for addition, subtraction, multiplication, division, percentages, square roots, powers, trigonometry and logarithms.">
+
+  <meta name="keywords" content="free online calculator, scientific calculator, online math calculator, percentage calculator, square root calculator, trigonometry calculator">
+
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://phalkenavnath807-cloud.github.io/MyCalculator/">
+
+  <meta property="og:title" content="MyCalculator - Free Online Scientific Calculator">
+  <meta property="og:description" content="Perform basic and scientific calculations online for free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://phalkenavnath807-cloud.github.io/MyCalculator/">
+
+  <meta name="theme-color" content="#111827">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,71 +34,70 @@
       <h1>MyCalculator</h1>
       <p>Free Online Scientific Calculator</p>
     </div>
-
-    <button id="themeBtn" class="icon-btn">☀️</button>
+    <button id="themeBtn" class="icon-btn" type="button">☀️</button>
   </header>
 
-  <section class="calculator">
+  <section class="calculator" aria-label="Scientific calculator">
 
     <div class="toolbar">
-      <button id="modeBtn" class="selected">Scientific</button>
-      <button id="angleBtn">DEG</button>
-      <button id="historyBtn">History</button>
+      <button id="modeBtn" class="selected" type="button">Scientific</button>
+      <button id="angleBtn" type="button">DEG</button>
+      <button id="historyBtn" type="button">History</button>
     </div>
 
     <div class="display">
       <div id="expression" class="expression"></div>
-      <div id="result" class="result">0</div>
+      <div id="result" class="result" aria-live="polite">0</div>
     </div>
 
     <div id="scientificKeys" class="keys scientific">
 
-      <button data-insert="sin(">sin</button>
-      <button data-insert="cos(">cos</button>
-      <button data-insert="tan(">tan</button>
-      <button data-insert="log(">log</button>
-      <button data-insert="ln(">ln</button>
+      <button type="button" data-insert="sin(">sin</button>
+      <button type="button" data-insert="cos(">cos</button>
+      <button type="button" data-insert="tan(">tan</button>
+      <button type="button" data-insert="log(">log</button>
+      <button type="button" data-insert="ln(">ln</button>
 
-      <button data-insert="sqrt(">√</button>
-      <button data-insert="^2">x²</button>
-      <button data-insert="^">xʸ</button>
-      <button data-insert="!">x!</button>
-      <button data-insert="π">π</button>
+      <button type="button" data-insert="sqrt(">√</button>
+      <button type="button" data-insert="^2">x²</button>
+      <button type="button" data-insert="^">xʸ</button>
+      <button type="button" data-insert="!">x!</button>
+      <button type="button" data-insert="π">π</button>
 
-      <button data-insert="e">e</button>
-      <button data-insert="(">(</button>
-      <button data-insert=")">)</button>
-      <button data-insert="Ans">Ans</button>
-      <button data-insert="÷">÷</button>
+      <button type="button" data-insert="e">e</button>
+      <button type="button" data-insert="(">(</button>
+      <button type="button" data-insert=")">)</button>
+      <button type="button" data-insert="Ans">Ans</button>
+      <button type="button" data-insert="÷">÷</button>
 
     </div>
 
     <div class="keys main-keys">
 
-      <button class="danger" data-action="clear">AC</button>
-      <button class="danger" data-action="delete">DEL</button>
-      <button data-action="percent">%</button>
-      <button class="operator" data-insert="÷">÷</button>
+      <button type="button" class="danger" data-action="clear">AC</button>
+      <button type="button" class="danger" data-action="delete">DEL</button>
+      <button type="button" data-action="percent">%</button>
+      <button type="button" class="operator" data-insert="÷">÷</button>
 
-      <button data-insert="7">7</button>
-      <button data-insert="8">8</button>
-      <button data-insert="9">9</button>
-      <button class="operator" data-insert="×">×</button>
+      <button type="button" data-insert="7">7</button>
+      <button type="button" data-insert="8">8</button>
+      <button type="button" data-insert="9">9</button>
+      <button type="button" class="operator" data-insert="×">×</button>
 
-      <button data-insert="4">4</button>
-      <button data-insert="5">5</button>
-      <button data-insert="6">6</button>
-      <button class="operator" data-insert="−">−</button>
+      <button type="button" data-insert="4">4</button>
+      <button type="button" data-insert="5">5</button>
+      <button type="button" data-insert="6">6</button>
+      <button type="button" class="operator" data-insert="−">−</button>
 
-      <button data-insert="1">1</button>
-      <button data-insert="2">2</button>
-      <button data-insert="3">3</button>
-      <button class="operator" data-insert="+">+</button>
+      <button type="button" data-insert="1">1</button>
+      <button type="button" data-insert="2">2</button>
+      <button type="button" data-insert="3">3</button>
+      <button type="button" class="operator" data-insert="+">+</button>
 
-      <button data-action="sign">+/−</button>
-      <button data-insert="0">0</button>
-      <button data-insert=".">.</button>
-      <button class="equals" data-action="equals">=</button>
+      <button type="button" data-action="sign">+/−</button>
+      <button type="button" data-insert="0">0</button>
+      <button type="button" data-insert=".">.</button>
+      <button type="button" class="equals" data-action="equals">=</button>
 
     </div>
 
@@ -101,7 +111,7 @@
 
     <div class="history-title">
       <h2>Calculation History</h2>
-      <button id="clearHistoryBtn" class="link-btn">Clear</button>
+      <button id="clearHistoryBtn" class="link-btn" type="button">Clear</button>
     </div>
 
     <div id="historyList">
@@ -115,24 +125,56 @@
     <h2>About MyCalculator</h2>
 
     <p>
-      MyCalculator is a free online calculator for everyday mathematics
-      and scientific calculations. Use it for addition, subtraction,
-      multiplication, division, percentages, powers, square roots,
-      trigonometry and logarithms.
+      MyCalculator is a free online scientific calculator that helps
+      students and users perform everyday mathematical calculations.
+      It supports addition, subtraction, multiplication, division,
+      percentages, powers, square roots, trigonometry and logarithms.
     </p>
 
-    <h2>How to Use the Scientific Calculator</h2>
+    <h2>Scientific Calculator Features</h2>
+
+    <ul>
+      <li>Basic arithmetic calculations.</li>
+      <li>Scientific functions such as sin, cos and tan.</li>
+      <li>Logarithms and natural logarithms.</li>
+      <li>Square roots and powers.</li>
+      <li>Factorial calculations.</li>
+      <li>Degree and radian modes.</li>
+      <li>Calculation history.</li>
+      <li>Dark and light themes.</li>
+      <li>Keyboard support.</li>
+    </ul>
+
+    <h2>How to Use MyCalculator</h2>
 
     <p>
-      Select DEG or RAD for trigonometric calculations.
-      Choose Scientific or Basic mode to show or hide advanced keys.
-      Open History to review recent calculations.
+      Click the calculator buttons to enter numbers and mathematical
+      operators. Press equals to calculate the result. Select DEG or RAD
+      for trigonometric calculations. Switch between Basic and Scientific
+      modes to access different functions.
     </p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is MyCalculator free?</h3>
+    <p>Yes. MyCalculator is free to use online.</p>
+
+    <h3>Can I use it as a scientific calculator?</h3>
+    <p>Yes. It supports trigonometry, logarithms, powers and square roots.</p>
+
+    <h3>Does it work on mobile phones?</h3>
+    <p>Yes. You can access the calculator using a smartphone, tablet or computer.</p>
+
+    <h3>Does it support DEG and RAD?</h3>
+    <p>Yes. You can switch between degree and radian modes.</p>
+
+    <h3>Can I calculate percentages?</h3>
+    <p>Yes. Use the percentage button for percentage calculations.</p>
 
   </section>
 
   <footer>
-    © <span id="year"></span> MyCalculator
+    <p>© <span id="year"></span> MyCalculator. All rights reserved.</p>
   </footer>
 
 </main>
