@@ -1,30 +1,143 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyCalculator - Free Online Calculator</title>
-<meta name="description" content="Use MyCalculator, a free online calculator for addition, subtraction, multiplication, division and percentage calculations.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="MyCalculator is a free online scientific calculator for arithmetic, percentages, powers, square roots, trigonometry and logarithms.">
+
+  <meta name="keywords" content="scientific calculator, online calculator, free calculator, percentage calculator">
+
+  <title>MyCalculator - Free Online Scientific Calculator</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<main class="calculator">
-<h1>MyCalculator</h1>
-<input id="display" value="0" aria-label="Calculator display" readonly>
-<div class="buttons">
-<button class="utility" onclick="clearDisplay()">AC</button><button class="utility" onclick="deleteLast()">DEL</button><button class="utility" onclick="appendValue('%')">%</button><button class="operator" onclick="appendValue('/')">÷</button>
-<button onclick="appendValue('7')">7</button><button onclick="appendValue('8')">8</button><button onclick="appendValue('9')">9</button><button class="operator" onclick="appendValue('*')">×</button>
-<button onclick="appendValue('4')">4</button><button onclick="appendValue('5')">5</button><button onclick="appendValue('6')">6</button><button class="operator" onclick="appendValue('-')">−</button>
-<button onclick="appendValue('1')">1</button><button onclick="appendValue('2')">2</button><button onclick="appendValue('3')">3</button><button class="operator" onclick="appendValue('+')">+</button>
-<button class="zero" onclick="appendValue('0')">0</button><button onclick="appendValue('.')">.</button><button class="equals" onclick="calculate()">=</button>
-</div></main>
-<section class="information">
-<h2>Free Online Calculator</h2>
-<p>MyCalculator is a free online calculator that helps you perform basic mathematical calculations quickly and easily. Use it for addition, subtraction, multiplication, division and percentage calculations.</p>
-<h2>Calculator Features</h2>
-<ul><li>Addition</li><li>Subtraction</li><li>Multiplication</li><li>Division</li><li>Percentage calculations</li></ul>
-<h2>How to Use MyCalculator</h2>
-<p>Select numbers and mathematical operators, then press equals to see your result. MyCalculator works on mobile phones, tablets and computers.</p>
-</section>
+
+<main class="app">
+
+  <header class="topbar">
+    <div>
+      <h1>MyCalculator</h1>
+      <p>Free Online Scientific Calculator</p>
+    </div>
+
+    <button id="themeBtn" class="icon-btn">☀️</button>
+  </header>
+
+  <section class="calculator">
+
+    <div class="toolbar">
+      <button id="modeBtn" class="selected">Scientific</button>
+      <button id="angleBtn">DEG</button>
+      <button id="historyBtn">History</button>
+    </div>
+
+    <div class="display">
+      <div id="expression" class="expression"></div>
+      <div id="result" class="result">0</div>
+    </div>
+
+    <div id="scientificKeys" class="keys scientific">
+
+      <button data-insert="sin(">sin</button>
+      <button data-insert="cos(">cos</button>
+      <button data-insert="tan(">tan</button>
+      <button data-insert="log(">log</button>
+      <button data-insert="ln(">ln</button>
+
+      <button data-insert="sqrt(">√</button>
+      <button data-insert="^2">x²</button>
+      <button data-insert="^">xʸ</button>
+      <button data-insert="!">x!</button>
+      <button data-insert="π">π</button>
+
+      <button data-insert="e">e</button>
+      <button data-insert="(">(</button>
+      <button data-insert=")">)</button>
+      <button data-insert="Ans">Ans</button>
+      <button data-insert="÷">÷</button>
+
+    </div>
+
+    <div class="keys main-keys">
+
+      <button class="danger" data-action="clear">AC</button>
+      <button class="danger" data-action="delete">DEL</button>
+      <button data-action="percent">%</button>
+      <button class="operator" data-insert="÷">÷</button>
+
+      <button data-insert="7">7</button>
+      <button data-insert="8">8</button>
+      <button data-insert="9">9</button>
+      <button class="operator" data-insert="×">×</button>
+
+      <button data-insert="4">4</button>
+      <button data-insert="5">5</button>
+      <button data-insert="6">6</button>
+      <button class="operator" data-insert="−">−</button>
+
+      <button data-insert="1">1</button>
+      <button data-insert="2">2</button>
+      <button data-insert="3">3</button>
+      <button class="operator" data-insert="+">+</button>
+
+      <button data-action="sign">+/−</button>
+      <button data-insert="0">0</button>
+      <button data-insert=".">.</button>
+      <button class="equals" data-action="equals">=</button>
+
+    </div>
+
+    <p class="hint">
+      Keyboard: Enter = Calculate | Backspace = Delete | Esc = Clear
+    </p>
+
+  </section>
+
+  <section id="historyPanel" class="history-panel hidden">
+
+    <div class="history-title">
+      <h2>Calculation History</h2>
+      <button id="clearHistoryBtn" class="link-btn">Clear</button>
+    </div>
+
+    <div id="historyList">
+      <p class="muted">No calculations yet.</p>
+    </div>
+
+  </section>
+
+  <section class="information">
+
+    <h2>About MyCalculator</h2>
+
+    <p>
+      MyCalculator is a free online calculator for everyday mathematics
+      and scientific calculations. Use it for addition, subtraction,
+      multiplication, division, percentages, powers, square roots,
+      trigonometry and logarithms.
+    </p>
+
+    <h2>How to Use the Scientific Calculator</h2>
+
+    <p>
+      Select DEG or RAD for trigonometric calculations.
+      Choose Scientific or Basic mode to show or hide advanced keys.
+      Open History to review recent calculations.
+    </p>
+
+  </section>
+
+  <footer>
+    © <span id="year"></span> MyCalculator
+  </footer>
+
+</main>
+
 <script src="script.js"></script>
-</body></html>
+
+</body>
+</html>
