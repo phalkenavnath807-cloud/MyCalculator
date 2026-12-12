@@ -1,42 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Calculator</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyCalculator - Free Online Calculator</title>
+<meta name="description" content="Use MyCalculator, a free online calculator for addition, subtraction, multiplication, division and percentage calculations.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="calculator">
-        <h1>My Calculator</h1>
-        <input type="text" id="display" value="0" aria-label="Calculator display" readonly>
-
-        <div class="buttons">
-            <button class="utility" onclick="clearDisplay()">AC</button>
-            <button class="utility" onclick="deleteLast()">DEL</button>
-            <button class="utility" onclick="appendValue('%')">%</button>
-            <button class="operator" onclick="appendValue('/')">÷</button>
-
-            <button onclick="appendValue('7')">7</button>
-            <button onclick="appendValue('8')">8</button>
-            <button onclick="appendValue('9')">9</button>
-            <button class="operator" onclick="appendValue('*')">×</button>
-
-            <button onclick="appendValue('4')">4</button>
-            <button onclick="appendValue('5')">5</button>
-            <button onclick="appendValue('6')">6</button>
-            <button class="operator" onclick="appendValue('-')">−</button>
-
-            <button onclick="appendValue('1')">1</button>
-            <button onclick="appendValue('2')">2</button>
-            <button onclick="appendValue('3')">3</button>
-            <button class="operator" onclick="appendValue('+')">+</button>
-
-            <button class="zero" onclick="appendValue('0')">0</button>
-            <button onclick="appendValue('.')">.</button>
-            <button class="equals" onclick="calculate()">=</button>
-        </div>
-    </main>
-    <script src="script.js"></script>
-</body>
-</html>
+<main class="calculator">
+<h1>MyCalculator</h1>
+<input id="display" value="0" aria-label="Calculator display" readonly>
+<div class="buttons">
+<button class="utility" onclick="clearDisplay()">AC</button><button class="utility" onclick="deleteLast()">DEL</button><button class="utility" onclick="appendValue('%')">%</button><button class="operator" onclick="appendValue('/')">÷</button>
+<button onclick="appendValue('7')">7</button><button onclick="appendValue('8')">8</button><button onclick="appendValue('9')">9</button><button class="operator" onclick="appendValue('*')">×</button>
+<button onclick="appendValue('4')">4</button><button onclick="appendValue('5')">5</button><button onclick="appendValue('6')">6</button><button class="operator" onclick="appendValue('-')">−</button>
+<button onclick="appendValue('1')">1</button><button onclick="appendValue('2')">2</button><button onclick="appendValue('3')">3</button><button class="operator" onclick="appendValue('+')">+</button>
+<button class="zero" onclick="appendValue('0')">0</button><button onclick="appendValue('.')">.</button><button class="equals" onclick="calculate()">=</button>
+</div></main>
+<section class="information">
+<h2>Free Online Calculator</h2>
+<p>MyCalculator is a free online calculator that helps you perform basic mathematical calculations quickly and easily. Use it for addition, subtraction, multiplication, division and percentage calculations.</p>
+<h2>Calculator Features</h2>
+<ul><li>Addition</li><li>Subtraction</li><li>Multiplication</li><li>Division</li><li>Percentage calculations</li></ul>
+<h2>How to Use MyCalculator</h2>
+<p>Select numbers and mathematical operators, then press equals to see your result. MyCalculator works on mobile phones, tablets and computers.</p>
+</section>
+<script src="script.js"></script>
+</body></html>
